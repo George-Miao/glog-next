@@ -71,11 +71,6 @@ export const config: GlogConfig = {
       value: 'NovaDNG.studio',
       subtitle: '字体学徒',
       link: 'https://novadng.studio'
-    },
-    {
-      title: 'Yuuta',
-      value: 'GARDEN IN THE WONDERLAND',
-      link: 'https://yuuta.moe'
     }
   ],
   proj: [
