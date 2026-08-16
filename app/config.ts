@@ -80,6 +80,21 @@ export const config: GlogConfig = {
       description: 'Created, maintained or contributed',
       items: [
         {
+          name: 'UpGrid',
+          icon: 'mdi:grid',
+          link: 'https://upgrid.rs',
+          github: 'https://github.com/George-Miao/UpGrid',
+          description: 'Distributed, Raft-backed uptime monitoring',
+          indicators: [{ icon: 'cib:rust' }]
+        },
+        {
+          name: 'Intuigram',
+          icon: 'mdi:telegram',
+          github: 'https://github.com/George-Miao/intuigram',
+          description: 'A fluent, configurable Telegram terminal client',
+          indicators: [{ icon: 'cib:rust' }]
+        },
+        {
           name: 'Compio',
           icon: {
             url: 'https://raw.githubusercontent.com/compio-rs/compio-logo/refs/heads/master/generated/bold.svg'
