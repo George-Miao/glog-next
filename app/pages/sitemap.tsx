@@ -17,7 +17,7 @@ export const loader = async () => {
 
   const sitemap = await generateRemixSitemap({
     domain: `https://${config.domain}`,
-    ignore: ['/writing/\\:slug', '/\\*', '/posts*', '/changelog*'],
+    ignore: ['/writing/\\:slug', '/\\*', '/404', '/feeds/*', '/changelog*'],
     routes: {
       ...routes,
       ...Object.fromEntries(posts.map(postRoute))
