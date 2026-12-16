@@ -17,7 +17,7 @@ export default [
     route(':slug', './pages/writing/content.tsx')
   ]),
   route('sitemap.xml', './pages/sitemap.tsx'),
-  route('robot.txt', './pages/robot.txt.tsx'),
+  route('robots.txt', './pages/robot.txt.tsx'),
   route('404', './pages/404.tsx'),
   route('feeds/*', './pages/feed.tsx')
 ] satisfies RouteConfig

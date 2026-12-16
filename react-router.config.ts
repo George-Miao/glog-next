@@ -15,7 +15,7 @@ export default {
       '/feeds/changelog.rss.xml',
       '/feeds/changelog.atom.xml',
       '/feeds/changelog.json',
-      '/robot.txt',
+      '/robots.txt',
       '/writing',
       '/changelog',
       '/projects',
