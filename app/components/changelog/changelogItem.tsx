@@ -2,15 +2,13 @@ import HTMLContent from '@comps/HTMLContent'
 import type { Changelog } from '@type/changelog'
 import cx from 'classix'
 
-const toId = (str: string) =>
-  encodeURIComponent(str.replaceAll(/\s+/gi, '_').toLowerCase())
-
 interface ChangeLogItemProp extends Changelog {
   bottomLine?: false
   className?: string
 }
 
 export default function ChangeLogItem({
+  id,
   content,
   date,
   title,
@@ -24,8 +22,6 @@ export default function ChangeLogItem({
     year: 'numeric',
     month: 'short'
   })
-
-  const id = toId(title)
 
   return (
     <article

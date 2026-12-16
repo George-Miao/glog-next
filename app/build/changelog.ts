@@ -19,6 +19,7 @@ export const renderChangelog = async (): Promise<Changelog[]> => {
     const content = renderMarkdown(header + (p.excerpt ?? '')).html
 
     return {
+      id: `new_article:${encodeURIComponent(p.slug)}`,
       content,
       date: p.meta.created,
       title: 'New article'
@@ -26,7 +27,7 @@ export const renderChangelog = async (): Promise<Changelog[]> => {
   })
 
   const raw = await read()
-  return allIndexOf(raw, titlePattern)
+  const changes = allIndexOf(raw, titlePattern)
     .map((_, i, arr) => {
       const start = arr[i]
       const end = arr[i + 1]
@@ -40,6 +41,7 @@ export const renderChangelog = async (): Promise<Changelog[]> => {
         USE_PROFILES: { html: true }
       })
       return {
+        id: encodeURIComponent(title.replaceAll(/\s+/g, '_').toLowerCase()),
         content,
         date,
         title
@@ -47,4 +49,18 @@ export const renderChangelog = async (): Promise<Changelog[]> => {
     })
     .concat(newArticles)
     .sort((a, b) => b.date - a.date)
+
+  // Keep the original anchor on the oldest entry when a title is reused.
+  const ids = new Set<string>()
+  for (let i = changes.length - 1; i >= 0; i--) {
+    const change = changes[i]
+    if (ids.has(change.id)) {
+      change.id += `@${change.date}`
+      if (ids.has(change.id)) {
+        throw Error(`Duplicate changelog ID: ${change.id}`)
+      }
+    }
+    ids.add(change.id)
+  }
+  return changes
 }
