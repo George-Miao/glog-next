@@ -17,10 +17,6 @@ export const md = MarkdownIt({
   .use(container, 'tip')
   .use(container, 'warn')
   .use(container, 'notice')
-  .use(require('markdown-it-external-links'), {
-    internalDomains: [config.domain],
-    externalRel: 'external nofollow'
-  })
   .use(require('markdown-it-image-lazy-loading'))
   .use(require('markdown-it-plain-text'))
   .use(require('markdown-it-abbr'))
