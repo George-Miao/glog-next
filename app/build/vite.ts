@@ -1,5 +1,6 @@
 // Server side plugin to transform markdown files into HTML code exported as string
 
+import type { PostPreview } from '@type/post'
 import type { Awaitable } from 'unocss'
 import type { Plugin } from 'vite'
 import { renderChangelog } from './changelog'
@@ -52,7 +53,12 @@ export default function GlogPlugin() {
     virtual('git-sha', gitSHA),
     virtual('changelog', renderChangelog),
     virtual('category', renderCategories),
-    virtual('post:all', renderAllPost),
+    virtual('post:all', async () => {
+      const posts = await renderAllPost()
+      return posts.map(
+        ({ meta, slug, excerpt }): PostPreview => ({ meta, slug, excerpt })
+      )
+    }),
     virtual('post:path', getPostList),
     virtual('feed:posts:rss2', () => postFeed().then(x => x.rss2())),
     virtual('feed:posts:atom1', () => postFeed().then(x => x.atom1())),

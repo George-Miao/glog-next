@@ -1,17 +1,11 @@
 import Button from '@comps/button'
 import PostMeta from '@comps/post/postMeta'
 import content from '@styles/content.module.css'
-import type { MetaValidated } from '@type/post'
+import type { PostPreview } from '@type/post'
 import cx from 'classix'
 import Title from '../title'
 
-export interface SummaryProp {
-  meta: MetaValidated
-  slug: string
-  excerpt: string | null
-}
-
-export default function PostSummary({ meta, slug, excerpt }: SummaryProp) {
+export default function PostSummary({ meta, slug, excerpt }: PostPreview) {
   const href = `/writing/${slug}`
   return (
     <summary

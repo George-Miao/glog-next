@@ -1,9 +1,9 @@
 import SafeArea from '@comps/layout/safeArea'
-import type { SummaryProp } from './postSummary'
+import type { PostPreview } from '@type/post'
 import PostSummary from './postSummary'
 
 export interface PostListProp {
-  list: SummaryProp[]
+  list: PostPreview[]
 }
 
 export default function PostList({ list }: PostListProp) {
