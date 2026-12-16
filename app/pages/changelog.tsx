@@ -16,16 +16,16 @@ export default function ChangelogPage() {
       />
 
       <section className='grid '>
-        {changelogs.map((changelog, id) => {
-          if (id === len - 1)
+        {changelogs.map((changelog, index) => {
+          if (index === len - 1)
             return (
               <ChangeLogItem
-                key={changelog.title}
+                key={changelog.id}
                 {...changelog}
                 bottomLine={false}
               />
             )
-          return <ChangeLogItem key={changelog.title} {...changelog} />
+          return <ChangeLogItem key={changelog.id} {...changelog} />
         })}
       </section>
     </SafeArea>

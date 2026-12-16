@@ -44,10 +44,18 @@ export const changlogFeed = async () => {
   const cl = await renderChangelog()
   const feed = new Feed({ ...feedBase, author, copyright })
 
-  feed.items = cl.map(({ content, date, title }) => {
-    const link = `https://${config.domain}/changelog`
+  feed.items = cl.map(({ id, content, date, title }) => {
+    const link = `https://${config.domain}/changelog#${id}`
 
-    return { date: new Date(date), link, title, content, copyright, guid: link }
+    return {
+      date: new Date(date),
+      link,
+      id: link,
+      guid: link,
+      title,
+      content,
+      copyright
+    }
   })
 
   return feed
