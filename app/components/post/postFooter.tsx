@@ -1,9 +1,9 @@
 import Button from '@comps/button'
-import type { Rendered } from '@type/post'
+import type { PostPreview } from '@type/post'
 
 export interface PostFooterProp {
-  prev: Rendered | null
-  next: Rendered | null
+  prev: PostPreview | null
+  next: PostPreview | null
 }
 
 export default function PostFooter({ prev, next }: PostFooterProp) {

@@ -20,8 +20,8 @@ declare module 'virtual:category' {
 }
 
 declare module 'virtual:post:all' {
-  import type { Rendered } from '@type/post'
-  const posts: Rendered[]
+  import type { PostPreview } from '@type/post'
+  const posts: PostPreview[]
   export default posts
 }
 

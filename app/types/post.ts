@@ -12,6 +12,8 @@ export interface Rendered {
   excerpt: string | null
 }
 
+export type PostPreview = Pick<Rendered, 'meta' | 'slug' | 'excerpt'>
+
 export interface Ingot {
   raw: string
   meta: Meta
