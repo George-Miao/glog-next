@@ -21,7 +21,7 @@ export const getPostList: () => Promise<PostPath[]> = async () => {
   })
 }
 
-export const renderAllPost: () => Promise<Rendered[]> = () =>
+export const renderAllPost = (render = renderSlug): Promise<Rendered[]> =>
   getPostList()
-    .then(x => Promise.all(x.map(({ slug }) => renderSlug(slug))))
+    .then(x => Promise.all(x.map(({ slug }) => render(slug))))
     .then(x => x.sort((a, b) => b.meta.created - a.meta.created))
