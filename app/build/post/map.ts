@@ -6,15 +6,20 @@ import type { Ingot, Meta, MetaValidated, Rendered } from '../../types/post'
 import { md } from '../markdown'
 import { blockExcerptPattern, moreExcerptPattern, postsDir } from './common'
 
-export const renderSlug = async (slug: string): Promise<Rendered> =>
-  await readData(slug).then(renderPost.bind(null, slug))
+type VisitElement = (element: Element) => void
+
+export const renderSlug = async (
+  slug: string,
+  visit?: VisitElement
+): Promise<Rendered> => renderPost(slug, await readData(slug), visit)
 
 export const renderPost = async (
   slug: string,
-  code: string
+  code: string,
+  visit?: VisitElement
 ): Promise<Rendered> =>
   extractMeta(code).then(({ meta: metaUnchecked, raw, excerpt }) => {
-    const { html, text } = renderMarkdown(raw)
+    const { html, text } = renderMarkdown(raw, visit)
     const meta = checkMeta(metaUnchecked)
     meta.wordCount = count(text, 'words', {
       l10n: { shortcodes: ['en', 'cn', 'zh'], type: 'words' }
@@ -50,10 +55,17 @@ const extractMeta = async (data: string): Promise<Ingot> => {
   }
 }
 
-export const renderMarkdown = (markdown: string) => {
-  const html = DOMPurify.sanitize(md.render(markdown), {
-    USE_PROFILES: { html: true }
-  })
+export const renderMarkdown = (markdown: string, visit?: VisitElement) => {
+  const markup = md.render(markdown)
+  let html: string
+
+  // DOMPurify is shared. Scope the hook to one synchronous sanitize call.
+  if (visit) DOMPurify.addHook('afterSanitizeAttributes', visit)
+  try {
+    html = DOMPurify.sanitize(markup, { USE_PROFILES: { html: true } })
+  } finally {
+    if (visit) DOMPurify.removeHook('afterSanitizeAttributes', visit)
+  }
 
   // @ts-expect-error plainText is a markdown-it plugin
   const text = md.plainText as string
